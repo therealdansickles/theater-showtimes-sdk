@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import VideoPlayer from '../components/VideoPlayer';
 
 const VideosPage = ({ movieConfig }) => {
   const [currentVideo, setCurrentVideo] = useState(0);
