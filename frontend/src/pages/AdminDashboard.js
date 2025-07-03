@@ -1186,21 +1186,18 @@ const AdminDashboardOld = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <ImageUpload
                     category="hero"
-                    clientId={clientId}
                     currentImage={movieConfig.hero_image}
                     onUpload={(data) => handleImageUpload('hero_image', data)}
                   />
                   
                   <ImageUpload
                     category="poster"
-                    clientId={clientId}
                     currentImage={movieConfig.poster_image}
                     onUpload={(data) => handleImageUpload('poster_image', data)}
                   />
                   
                   <ImageUpload
                     category="logo"
-                    clientId={clientId}
                     currentImage={movieConfig.logo_image}
                     onUpload={(data) => handleImageUpload('logo_image', data)}
                   />
