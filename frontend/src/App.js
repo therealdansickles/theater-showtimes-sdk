@@ -19,15 +19,12 @@ import sampleMovieConfig from './data/sampleMovieConfig.json';
 
 
 const App = () => {
-  const [movieConfig, setMovieConfig] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [movieConfig, setMovieConfig] = useState(sampleMovieConfig);
+  const [loading, setLoading] = useState(false);
 
+  // Remove the artificial loading delay for better UX
   useEffect(() => {
-    // Use mock data for testing layout and styling
-    setTimeout(() => {
-      setMovieConfig(sampleMovieConfig);
-      setLoading(false);
-    }, 500); // Simulate loading
+    setMovieConfig(sampleMovieConfig);
   }, []);
 
   if (loading) {
