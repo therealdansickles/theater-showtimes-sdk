@@ -1,0 +1,60 @@
+{
+  "id": "f1-movie-demo",
+  "movie_title": "F1",
+  "movie_subtitle": "THE MOVIE",
+  "description": "From the director of Top Gun: Maverick comes an adrenaline-fueled experience starring Brad Pitt. Witness the high-octane world of Formula 1 racing like never before.",
+  "director": "Joseph Kosinski",
+  "cast": ["Brad Pitt", "Damson Idris", "Kerry Condon", "Tobias Menzies", "Sarah Niles", "Kim Bodnia"],
+  "rating": "PG-13",
+  "runtime": "130 min",
+  "genre": ["Action", "Drama", "Sport"],
+  "film_details": {
+    "logline": "A seasoned driver and a rookie teammate push the boundaries of racing excellence in the ultimate test of speed, skill, and determination.",
+    "synopsis": "Against the backdrop of Formula 1's most challenging season, veteran driver Sonny Hayes (Brad Pitt) makes a comeback to partner with rookie Joshua Pearce (Damson Idris) on the APXGP team. As they navigate the high-stakes world of international racing, both drivers must confront their limits while competing against the sport's elite drivers in a season that will define their careers.",
+    "production_notes": "Filmed during actual Formula 1 race weekends with unprecedented access to the sport. Real F1 cars were modified for filming, creating authentic racing sequences.",
+    "festival_selections": ["Cannes Film Festival - Out of Competition", "Venice International Film Festival"],
+    "content_warnings": ["Intense racing sequences", "Brief strong language"],
+    "languages": ["English"],
+    "subtitles": ["English", "Spanish", "French", "German", "Italian"]
+  },
+  "film_assets": {
+    "poster_image": null,
+    "backdrop_image": "/uploads/f1-backdrop.jpg",
+    "trailer_url": "/uploads/f1-trailer.mp4",
+    "badge_images": [
+      "/uploads/now-playing-badge.png",
+      "/uploads/imax-badge.png", 
+      "/uploads/theaters-only-badge.png"
+    ],
+    "video_gallery": [
+      "/uploads/f1-behind-scenes.mp4",
+      "/uploads/f1-cast-interview.mp4"
+    ]
+  },
+  "social_links": {
+    "instagram": "https://instagram.com/f1movie",
+    "twitter": "https://twitter.com/f1movie", 
+    "facebook": "https://facebook.com/f1movie",
+    "tiktok": "https://tiktok.com/@f1movie",
+    "website": "https://f1movie.com"
+  },
+  "primary_gradient": {
+    "type": "linear",
+    "direction": "135deg",
+    "colors": ["#ef4444", "#dc2626", "#991b1b"]
+  },
+  "secondary_gradient": {
+    "type": "radial", 
+    "direction": "circle at center",
+    "colors": ["#f97316", "#ea580c", "#c2410c"]
+  },
+  "background_color": "#0a0a0a",
+  "text_color": "#ffffff",
+  "accent_color": "#ef4444",
+  "typography": {
+    "title_font": "Inter",
+    "body_font": "Inter", 
+    "title_weight": "800",
+    "body_weight": "400"
+  }
+}
