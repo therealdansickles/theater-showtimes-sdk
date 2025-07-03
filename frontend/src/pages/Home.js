@@ -99,91 +99,107 @@ const Home = ({ movieConfig: propMovieConfig }) => {
         <HamburgerNavigation movieConfig={movieConfig} />
       </div>
 
-      {/* Hero Section */}
-      <div className="relative text-white overflow-hidden px-6 py-12">
+      {/* Hero Section - Cinematic Design */}
+      <div className="relative text-white overflow-hidden px-6 py-16">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Two-Column Responsive Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             
             {/* Left - Poster */}
-            <div className="lg:col-span-3">
-              <Poster movieConfig={movieConfig} />
+            <div className="flex justify-center lg:justify-start">
+              <div className="w-[360px] max-w-full">
+                <img 
+                  src={movieConfig?.film_assets?.poster_image
+                    ? process.env.REACT_APP_BACKEND_URL + movieConfig.film_assets.poster_image
+                    : 'https://images.pexels.com/photos/30619403/pexels-photo-30619403.jpeg'
+                  }
+                  alt="Movie Poster" 
+                  className="w-full aspect-[2/3] object-cover rounded-lg shadow-2xl"
+                  style={{
+                    filter: 'drop-shadow(0 20px 25px rgb(0 0 0 / 0.4))',
+                  }}
+                />
+              </div>
             </div>
 
-            {/* Middle - Film Info */}
-            <div className="lg:col-span-5 space-y-6">
+            {/* Right - Content Block */}
+            <div className="space-y-8 text-center lg:text-left">
+              
+              {/* Title */}
               <div>
-                <h1 className="text-4xl lg:text-5xl font-bold mb-4" style={{ color: movieConfig.text_color }}>
+                <h1 className="text-4xl lg:text-5xl font-extrabold leading-tight" style={{ color: movieConfig.text_color }}>
                   <span style={{ color: movieConfig.accent_color }}>{movieConfig.movie_title}</span>
                   {movieConfig.movie_subtitle && (
-                    <span className="block text-2xl lg:text-3xl mt-2 font-normal opacity-80">
+                    <span className="block text-2xl lg:text-3xl mt-3 font-semibold opacity-90">
                       {movieConfig.movie_subtitle}
                     </span>
                   )}
                 </h1>
-                
-                <p className="text-lg leading-relaxed opacity-90 mb-6" style={{ color: movieConfig.text_color }}>
-                  {movieConfig.description}
+              </div>
+
+              {/* Logline / Subtitle */}
+              <div>
+                <p className="text-lg lg:text-xl font-medium text-neutral-200 max-w-[500px] mx-auto lg:mx-0 leading-relaxed">
+                  {movieConfig.film_details?.logline || movieConfig.description}
                 </p>
+              </div>
 
-                {/* Movie Details */}
-                <div className="grid grid-cols-2 gap-4 text-sm opacity-80" style={{ color: movieConfig.text_color }}>
-                  <div><strong>Director:</strong> {movieConfig.director}</div>
-                  <div><strong>Runtime:</strong> {movieConfig.runtime}</div>
-                  <div><strong>Rating:</strong> {movieConfig.rating}</div>
-                  <div><strong>Genre:</strong> {movieConfig.genre.join(', ')}</div>
+              {/* Metadata Grid */}
+              <div className="grid grid-cols-2 gap-x-8 gap-y-4 text-sm lg:text-base max-w-[400px] mx-auto lg:mx-0">
+                <div>
+                  <span className="font-semibold opacity-70">Director</span>
+                  <p className="font-medium">{movieConfig.director}</p>
                 </div>
-
-                {/* Badges */}
-                <div className="mt-6">
-                  <BadgeStrip 
-                    badges={movieConfig.film_assets.badge_images} 
-                    accentColor={movieConfig.accent_color} 
-                  />
+                <div>
+                  <span className="font-semibold opacity-70">Runtime</span>
+                  <p className="font-medium">{movieConfig.runtime}</p>
+                </div>
+                <div>
+                  <span className="font-semibold opacity-70">Rating</span>
+                  <p className="font-medium">{movieConfig.rating}</p>
+                </div>
+                <div>
+                  <span className="font-semibold opacity-70">Genre</span>
+                  <p className="font-medium">{movieConfig.genre?.join(', ')}</p>
                 </div>
               </div>
 
-              {/* Trailer Button */}
-              {movieConfig.film_assets.trailer_url && (
-                <div>
-                  <a
-                    href="#"
-                    className="inline-flex items-center px-6 py-3 rounded-lg font-semibold transition-all duration-200 transform hover:scale-105"
-                    style={{ 
-                      backgroundColor: movieConfig.accent_color,
-                      color: 'white'
-                    }}
-                  >
-                    <span className="mr-2">▶️</span>
-                    Watch Trailer
-                  </a>
+              {/* Badges */}
+              {movieConfig.film_assets?.badge_images && movieConfig.film_assets.badge_images.length > 0 && (
+                <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
+                  {movieConfig.film_assets.badge_images.map((src, index) => (
+                    <img 
+                      key={index} 
+                      src={process.env.REACT_APP_BACKEND_URL + src} 
+                      alt="Movie Badge" 
+                      className="h-10 max-w-[160px] object-contain shadow-lg" 
+                      style={{
+                        filter: 'drop-shadow(0 4px 6px rgb(0 0 0 / 0.3))',
+                      }}
+                    />
+                  ))}
                 </div>
               )}
-            </div>
 
-            {/* Right - Showtimes Panel */}
-            <div className="lg:col-span-4">
-              <div className="bg-black bg-opacity-60 backdrop-blur-sm rounded-lg p-6 border border-gray-700">
-                <h2 className="text-2xl font-bold mb-4 text-center" style={{ color: movieConfig.accent_color }}>
-                  Now Playing
-                </h2>
-                <div className="text-center text-gray-300 mb-4">
-                  <p className="text-sm">Select your preferred theater and showtime</p>
-                </div>
-                <div className="text-center">
-                  <button 
-                    className="w-full py-3 rounded-lg font-semibold transition-colors"
+              {/* Trailer CTA */}
+              {movieConfig.film_assets?.trailer_url && (
+                <div className="flex justify-center lg:justify-start">
+                  <button
+                    onClick={() => {
+                      // For now, navigate to videos page, later can open modal
+                      document.querySelector('button[onclick*="videos"]')?.click();
+                    }}
+                    className="inline-flex items-center px-6 py-3 rounded-lg font-semibold text-white transition-all duration-200 transform hover:scale-105 hover:shadow-xl"
                     style={{ 
                       backgroundColor: movieConfig.accent_color,
-                      color: 'white'
-                    }}
-                    onClick={() => {
-                      document.querySelector('.showtimes-section')?.scrollIntoView({ behavior: 'smooth' });
+                      boxShadow: `0 4px 15px ${movieConfig.accent_color}40`
                     }}
                   >
-                    Find Showtimes
+                    <span className="mr-2">▶</span>
+                    Watch Trailer
                   </button>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>
