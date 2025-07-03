@@ -55,29 +55,18 @@ const VideosPage = ({ movieConfig }) => {
 
         {/* Main Video Player */}
         <div className="mb-8">
-          <div className="aspect-video bg-black rounded-lg overflow-hidden shadow-2xl">
-            <video
-              key={videos[currentVideo]?.url}
-              className="w-full h-full object-cover"
-              controls
-              poster={movieConfig?.film_assets?.poster_image ? 
-                process.env.REACT_APP_BACKEND_URL + movieConfig.film_assets.poster_image : 
-                undefined
-              }
-              preload="metadata"
-            >
-              <source 
-                src={process.env.REACT_APP_BACKEND_URL + videos[currentVideo]?.url} 
-                type="video/mp4" 
-              />
-              <p style={{ color: textColor }}>
-                Your browser does not support the video element. 
-                <a href={process.env.REACT_APP_BACKEND_URL + videos[currentVideo]?.url} style={{ color: accentColor }}>
-                  Download the video
-                </a>
-              </p>
-            </video>
-          </div>
+          <VideoPlayer
+            src={process.env.REACT_APP_BACKEND_URL + videos[currentVideo]?.url}
+            poster={movieConfig?.film_assets?.poster_image ? 
+              process.env.REACT_APP_BACKEND_URL + movieConfig.film_assets.poster_image : 
+              undefined
+            }
+            title={videos[currentVideo]?.title}
+            className="aspect-video shadow-2xl"
+            controls={true}
+            autoPlay={false}
+            muted={false}
+          />
           
           {/* Current Video Title */}
           <div className="mt-4">
