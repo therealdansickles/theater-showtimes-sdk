@@ -1,0 +1,101 @@
+[
+  {
+    "name": "AMC COUNCIL BLUFFS 17",
+    "chain": "AMC",
+    "address": "2025 Kent Avenue, Council Bluffs, IA 51503",
+    "distance": 4,
+    "city": "Council Bluffs",
+    "formats": [
+      {
+        "type": "IMAX 2D",
+        "category_name": "IMAX 2D",
+        "times": [
+          { "time": "10:30AM", "category": "morning" },
+          { "time": "1:15PM", "category": "afternoon" },
+          { "time": "4:00PM", "category": "afternoon" },
+          { "time": "7:30PM", "category": "evening" },
+          { "time": "10:30PM", "category": "evening" }
+        ]
+      },
+      {
+        "type": "AMC PRIME",
+        "category_name": "AMC PRIME", 
+        "times": [
+          { "time": "11:00AM", "category": "morning" },
+          { "time": "2:30PM", "category": "afternoon" },
+          { "time": "6:15PM", "category": "evening" },
+          { "time": "9:30PM", "category": "evening" }
+        ]
+      },
+      {
+        "type": "DOLBY ATMOS",
+        "category_name": "DOLBY ATMOS",
+        "times": [
+          { "time": "12:45PM", "category": "afternoon" },
+          { "time": "3:45PM", "category": "afternoon" },
+          { "time": "8:15PM", "category": "evening" },
+          { "time": "11:00PM", "category": "late_night" }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ACX AKSARBEN CINEMA",
+    "chain": "ACX",
+    "address": "2110 South 67th Street, Omaha, NE 68106", 
+    "distance": 11,
+    "city": "Omaha",
+    "formats": [
+      {
+        "type": "ULTRASCREEN DLX",
+        "category_name": "ULTRASCREEN DLX",
+        "times": [
+          { "time": "11:30AM", "category": "morning" },
+          { "time": "3:00PM", "category": "afternoon" },
+          { "time": "6:45PM", "category": "evening" },
+          { "time": "10:30PM", "category": "evening" }
+        ]
+      },
+      {
+        "type": "4DX",
+        "category_name": "4DX",
+        "times": [
+          { "time": "1:15PM", "category": "afternoon" },
+          { "time": "4:45PM", "category": "afternoon" },
+          { "time": "7:30PM", "category": "evening" },
+          { "time": "10:15PM", "category": "evening" }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "REGAL VILLAGE POINTE",
+    "chain": "REGAL",
+    "address": "17305 Davenport Street, Omaha, NE 68118",
+    "distance": 18,
+    "city": "Omaha", 
+    "formats": [
+      {
+        "type": "RPX",
+        "category_name": "RPX",
+        "times": [
+          { "time": "11:00AM", "category": "morning" },
+          { "time": "2:30PM", "category": "afternoon" },
+          { "time": "6:00PM", "category": "evening" },
+          { "time": "9:30PM", "category": "evening" }
+        ]
+      },
+      {
+        "type": "2D",
+        "category_name": "2D",
+        "times": [
+          { "time": "10:30AM", "category": "morning" },
+          { "time": "1:15PM", "category": "afternoon" },
+          { "time": "4:00PM", "category": "afternoon" },
+          { "time": "7:15PM", "category": "evening" },
+          { "time": "10:00PM", "category": "evening" }
+        ]
+      }
+    ]
+  }
+]
