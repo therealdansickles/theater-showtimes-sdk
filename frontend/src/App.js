@@ -69,7 +69,7 @@ const App = () => {
   useEffect(() => {
     // Use mock data for testing layout and styling
     setTimeout(() => {
-      setMovieConfig(mockMovieConfig);
+      setMovieConfig(sampleMovieConfig);
       setLoading(false);
     }, 500); // Simulate loading
   }, []);
