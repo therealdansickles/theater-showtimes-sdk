@@ -98,7 +98,7 @@ const Home = ({ movieConfig: propMovieConfig }) => {
       </div>
 
       {/* Hero Section - Cinematic Design */}
-      <div className="relative text-white overflow-hidden px-6 py-16">
+      <div className="hero-backdrop relative text-white overflow-hidden px-6 py-16">
         <div className="max-w-7xl mx-auto">
           {/* Two-Column Responsive Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
@@ -112,7 +112,7 @@ const Home = ({ movieConfig: propMovieConfig }) => {
                     : 'https://images.pexels.com/photos/30619403/pexels-photo-30619403.jpeg'
                   }
                   alt="Movie Poster" 
-                  className="w-full aspect-[2/3] object-cover rounded-lg shadow-2xl"
+                  className="hero-poster w-full aspect-[2/3] object-cover rounded-lg shadow-2xl"
                   style={{
                     filter: 'drop-shadow(0 20px 25px rgb(0 0 0 / 0.4))',
                   }}
@@ -125,7 +125,7 @@ const Home = ({ movieConfig: propMovieConfig }) => {
               
               {/* Title */}
               <div>
-                <h1 className="text-4xl lg:text-5xl font-extrabold leading-tight" style={{ color: movieConfig.text_color }}>
+                <h1 className="hero-title text-4xl lg:text-5xl font-extrabold leading-tight" style={{ color: movieConfig.text_color }}>
                   <span style={{ color: movieConfig.accent_color }}>{movieConfig.movie_title}</span>
                   {movieConfig.movie_subtitle && (
                     <span className="block text-2xl lg:text-3xl mt-3 font-semibold opacity-90">
@@ -137,13 +137,13 @@ const Home = ({ movieConfig: propMovieConfig }) => {
 
               {/* Logline / Subtitle */}
               <div>
-                <p className="text-lg lg:text-xl font-medium text-neutral-200 max-w-[500px] mx-auto lg:mx-0 leading-relaxed">
+                <p className="hero-logline text-lg lg:text-xl font-medium text-neutral-200 max-w-[500px] mx-auto lg:mx-0 leading-relaxed">
                   {movieConfig.film_details?.logline || movieConfig.description}
                 </p>
               </div>
 
               {/* Metadata Grid */}
-              <div className="grid grid-cols-2 gap-x-8 gap-y-4 text-sm lg:text-base max-w-[400px] mx-auto lg:mx-0">
+              <div className="hero-metadata-grid grid grid-cols-2 gap-x-8 gap-y-4 text-sm lg:text-base max-w-[400px] mx-auto lg:mx-0">
                 <div>
                   <span className="font-semibold opacity-70">Director</span>
                   <p className="font-medium">{movieConfig.director}</p>
@@ -170,7 +170,7 @@ const Home = ({ movieConfig: propMovieConfig }) => {
                       key={index} 
                       src={process.env.REACT_APP_BACKEND_URL + src} 
                       alt="Movie Badge" 
-                      className="h-10 max-w-[160px] object-contain shadow-lg" 
+                      className="hero-badge h-10 max-w-[160px] object-contain shadow-lg" 
                       style={{
                         filter: 'drop-shadow(0 4px 6px rgb(0 0 0 / 0.3))',
                       }}
@@ -184,10 +184,10 @@ const Home = ({ movieConfig: propMovieConfig }) => {
                 <div className="flex justify-center lg:justify-start">
                   <button
                     onClick={() => {
-                      // For now, navigate to videos page, later can open modal
-                      document.querySelector('button[onclick*="videos"]')?.click();
+                      const navigate = () => window.location.href = '/videos';
+                      navigate();
                     }}
-                    className="inline-flex items-center px-6 py-3 rounded-lg font-semibold text-white transition-all duration-200 transform hover:scale-105 hover:shadow-xl"
+                    className="hero-cta-button inline-flex items-center px-6 py-3 rounded-lg font-semibold text-white transition-all duration-200 transform hover:scale-105 hover:shadow-xl"
                     style={{ 
                       backgroundColor: movieConfig.accent_color,
                       boxShadow: `0 4px 15px ${movieConfig.accent_color}40`
