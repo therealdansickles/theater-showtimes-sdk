@@ -844,7 +844,7 @@ export const PresetSelector = ({ onApplyPreset }) => {
 };
 
 // Admin Dashboard Main Component
-export const AdminDashboard = () => {
+const AdminDashboardOld = () => {
   const [activeTab, setActiveTab] = useState('general');
   const [saving, setSaving] = useState(false);
   const [movieConfig, setMovieConfig] = useState(null);
