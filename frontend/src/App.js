@@ -5,7 +5,7 @@ import { AuthProvider } from './context/AuthContext';
 import LoginPage from './components/Auth/LoginPage';
 import ProtectedRoute from './ProtectedRoute';
 import FilmSetupWizard from './FilmSetupWizard';
-import { AdminDashboard } from './pages/AdminDashboard';
+import AdminDashboard from './pages/AdminDashboard';
 
 // Pages
 import Home from './pages/Home';
