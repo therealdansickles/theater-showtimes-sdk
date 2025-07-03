@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useAuth } from './AuthContext';
+import { useAuth } from './context/AuthContext';
 
 // Main Header Component
 export const Header = ({ movieConfig }) => {
