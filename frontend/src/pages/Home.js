@@ -10,9 +10,9 @@ import HamburgerNavigation from '../components/HamburgerNavigation';
 import sampleMovieConfig from '../data/sampleMovieConfig.json';
 import mockShowtimes from '../data/mockShowtimes.json';
 
-const Home = () => {
-  // Mock data for development
-  const [movieConfig] = useState(sampleMovieConfig);
+const Home = ({ movieConfig: propMovieConfig }) => {
+  // Use prop movieConfig if provided, otherwise fall back to sample data
+  const [movieConfig] = useState(propMovieConfig || sampleMovieConfig);
   const [theaters] = useState(mockShowtimes);
   const [filteredTheaters, setFilteredTheaters] = useState(mockShowtimes);
   
