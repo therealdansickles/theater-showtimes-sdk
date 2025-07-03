@@ -14,7 +14,7 @@ import Synopsis from './pages/Synopsis';
 import GroupSales from './pages/GroupSales';
 
 // Mock data for layout testing
-import { mockMovieConfig } from './mockData';
+import sampleMovieConfig from './data/sampleMovieConfig.json';
 
 // Main Showtimes Page with Two-Panel Layout
 const ShowtimesPage = ({ movieConfig }) => {
