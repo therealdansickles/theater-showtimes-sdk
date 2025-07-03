@@ -16,51 +16,7 @@ import GroupSales from './pages/GroupSales';
 // Mock data for layout testing
 import sampleMovieConfig from './data/sampleMovieConfig.json';
 
-// Main Showtimes Page with Two-Panel Layout
-const ShowtimesPage = ({ movieConfig }) => {
-  const [currentPage, setCurrentPage] = useState('showtimes');
 
-  const handleSelectTheater = (theater) => {
-    alert(`Selected ${theater.name}. Proceeding to seat selection...`);
-  };
-
-  const handleNavigation = (page) => {
-    setCurrentPage(page);
-  };
-
-  // Render different pages based on navigation
-  const renderCurrentPage = () => {
-    switch (currentPage) {
-      case 'videos':
-        return <VideosPage movieConfig={movieConfig} />;
-      case 'synopsis':
-        return <SynopsisPage movieConfig={movieConfig} />;
-      case 'group-sales':
-        return <GroupSalesPage movieConfig={movieConfig} />;
-      case 'showtimes':
-      case 'home':
-      case 'get-tickets':
-      default:
-        return (
-          <div className="pt-20 showtimes-section" data-section="showtimes">
-            <TwoPanelLayout
-              movieConfig={movieConfig}
-              theaters={[]} // Using mock data inside component
-              onSelectTheater={handleSelectTheater}
-              loading={false}
-            />
-          </div>
-        );
-    }
-  };
-
-  return (
-    <div className="min-h-screen" style={{ backgroundColor: movieConfig?.background_color || '#0a0a0a' }}>
-      <HamburgerNavigation movieConfig={movieConfig} onNavigate={handleNavigation} />
-      {renderCurrentPage()}
-    </div>
-  );
-};
 
 const App = () => {
   const [movieConfig, setMovieConfig] = useState(null);
