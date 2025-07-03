@@ -1,18 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import './App.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { AuthProvider } from './AuthContext';
-import LoginPage from './LoginPage';
+import { AuthProvider } from './context/AuthContext';
+import LoginPage from './components/Auth/LoginPage';
 import ProtectedRoute from './ProtectedRoute';
 import FilmSetupWizard from './FilmSetupWizard';
-import { AdminDashboard } from './admin-components';
+import { AdminDashboard } from './pages/AdminDashboard';
 
-// New components
-import HamburgerNavigation from './components/HamburgerNavigation';
-import TwoPanelLayout from './components/TwoPanelLayout';
-import VideosPage from './pages/VideosPage';
-import SynopsisPage from './pages/SynopsisPage';
-import GroupSalesPage from './pages/GroupSalesPage';
+// Pages
+import Home from './pages/Home';
+import Videos from './pages/Videos';
+import Synopsis from './pages/Synopsis';
+import GroupSales from './pages/GroupSales';
 
 // Mock data for layout testing
 import { mockMovieConfig } from './mockData';
