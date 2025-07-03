@@ -49,7 +49,7 @@ const App = () => {
             {/* Main Home Page */}
             <Route 
               path="/" 
-              element={<Home />} 
+              element={<Home movieConfig={movieConfig} />} 
             />
             
             {/* Videos Page */}
