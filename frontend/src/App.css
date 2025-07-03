@@ -227,12 +227,102 @@ body {
   gap: 0.5rem;
 }
 
-/* Enhanced collapsible filter sections */
-.filter-collapsible-button {
-  transition: all 0.2s ease;
-  border: none;
-  background: none;
-  cursor: pointer;
+/* Cinematic hero section styling */
+.hero-poster {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-poster:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+}
+
+.hero-title {
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hero-metadata-grid {
+  border-left: 2px solid rgba(255, 255, 255, 0.1);
+  padding-left: 1rem;
+}
+
+.hero-badge {
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.hero-badge:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+.hero-cta-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-cta-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.hero-cta-button:hover::before {
+  left: 100%;
+}
+
+/* Mobile-specific hero adjustments */
+@media (max-width: 1023px) {
+  .hero-poster {
+    max-width: 280px;
+  }
+  
+  .hero-title {
+    text-align: center;
+  }
+  
+  .hero-metadata-grid {
+    border-left: none;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+    padding-left: 0;
+    padding-top: 1rem;
+  }
+}
+
+/* Enhanced backdrop and background effects */
+.hero-backdrop {
+  position: relative;
+}
+
+.hero-backdrop::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at center top,
+    rgba(255, 255, 255, 0.03) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* Typography enhancements */
+.hero-logline {
+  font-variation-settings: 'wght' 450;
+  line-height: 1.6;
 }
 
 .filter-collapsible-button:hover {
