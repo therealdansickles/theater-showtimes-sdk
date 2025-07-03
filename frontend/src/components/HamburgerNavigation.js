@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
-const HamburgerNavigation = ({ movieConfig, onNavigate }) => {
+const HamburgerNavigation = ({ movieConfig }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
   const { isAuthenticated, isAdmin } = useAuth();
 
   const accentColor = movieConfig?.accent_color || '#ef4444';
@@ -13,22 +14,9 @@ const HamburgerNavigation = ({ movieConfig, onNavigate }) => {
     setIsOpen(!isOpen);
   };
 
-  const handleNavClick = (action) => {
+  const handleNavClick = (path) => {
+    navigate(path);
     setIsOpen(false);
-    if (onNavigate) {
-      onNavigate(action);
-    }
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const scrollToShowtimes = () => {
-    const showtimesSection = document.querySelector('.showtimes-section') || 
-                            document.querySelector('[data-section="showtimes"]') ||
-                            document.body;
-    showtimesSection.scrollIntoView({ behavior: 'smooth' });
   };
 
   // Social links with fallbacks
