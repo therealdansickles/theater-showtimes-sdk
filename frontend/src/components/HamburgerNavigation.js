@@ -156,10 +156,7 @@ const HamburgerNavigation = ({ movieConfig }) => {
               <ul className="space-y-1">
                 <li>
                   <button
-                    onClick={() => {
-                      handleNavClick('home');
-                      scrollToTop();
-                    }}
+                    onClick={() => handleNavClick('/')}
                     className="nav-item-mobile"
                     style={{ color: textColor }}
                   >
@@ -168,7 +165,7 @@ const HamburgerNavigation = ({ movieConfig }) => {
                 </li>
                 <li>
                   <button
-                    onClick={() => handleNavClick('videos')}
+                    onClick={() => handleNavClick('/videos')}
                     className="nav-item-mobile"
                     style={{ color: textColor }}
                   >
@@ -177,7 +174,7 @@ const HamburgerNavigation = ({ movieConfig }) => {
                 </li>
                 <li>
                   <button
-                    onClick={() => handleNavClick('synopsis')}
+                    onClick={() => handleNavClick('/synopsis')}
                     className="nav-item-mobile"
                     style={{ color: textColor }}
                   >
@@ -186,7 +183,7 @@ const HamburgerNavigation = ({ movieConfig }) => {
                 </li>
                 <li>
                   <button
-                    onClick={() => handleNavClick('group-sales')}
+                    onClick={() => handleNavClick('/group-sales')}
                     className="nav-item-mobile"
                     style={{ color: textColor }}
                   >
@@ -195,10 +192,7 @@ const HamburgerNavigation = ({ movieConfig }) => {
                 </li>
                 <li>
                   <button
-                    onClick={() => {
-                      handleNavClick('get-tickets');
-                      scrollToShowtimes();
-                    }}
+                    onClick={() => handleNavClick('/tickets')}
                     className="nav-item-mobile"
                     style={{ color: accentColor }}
                   >
