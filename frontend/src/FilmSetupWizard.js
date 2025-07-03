@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useAuth } from './AuthContext';
+import { useAuth } from './context/AuthContext';
 import axios from 'axios';
 
 const API_BASE = process.env.REACT_APP_BACKEND_URL + '/api';
