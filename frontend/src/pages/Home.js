@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import Header from '../components/Header';
-import Poster from '../components/Poster';
-import BadgeStrip from '../components/BadgeStrip';
 import Filters from '../components/Filters';
 import ShowtimesGrid from '../components/ShowtimesGrid';
 import HamburgerNavigation from '../components/HamburgerNavigation';
