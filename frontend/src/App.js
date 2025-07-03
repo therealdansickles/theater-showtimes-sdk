@@ -46,10 +46,28 @@ const App = () => {
       <BrowserRouter>
         <div className="App">
           <Routes>
-            {/* Main Showtimes Page */}
+            {/* Main Home Page */}
             <Route 
               path="/" 
-              element={<ShowtimesPage movieConfig={movieConfig} />} 
+              element={<Home />} 
+            />
+            
+            {/* Videos Page */}
+            <Route 
+              path="/videos" 
+              element={<Videos movieConfig={movieConfig} />} 
+            />
+            
+            {/* Synopsis Page */}
+            <Route 
+              path="/synopsis" 
+              element={<Synopsis movieConfig={movieConfig} />} 
+            />
+            
+            {/* Group Sales Page */}
+            <Route 
+              path="/group-sales" 
+              element={<GroupSales movieConfig={movieConfig} />} 
             />
             
             {/* Login page */}
@@ -76,20 +94,6 @@ const App = () => {
                   <FilmSetupWizard />
                 </ProtectedRoute>
               } 
-            />
-            
-            {/* Legacy routes that redirect to main page with navigation */}
-            <Route 
-              path="/videos" 
-              element={<ShowtimesPage movieConfig={movieConfig} />} 
-            />
-            <Route 
-              path="/synopsis" 
-              element={<ShowtimesPage movieConfig={movieConfig} />} 
-            />
-            <Route 
-              path="/group-sales" 
-              element={<ShowtimesPage movieConfig={movieConfig} />} 
             />
           </Routes>
         </div>
