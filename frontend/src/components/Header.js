@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 const Header = ({ movieConfig }) => {
   const accentColor = movieConfig?.accent_color || '#ef4444';
   const { isAuthenticated, isAdmin } = useAuth();
+  const navigate = useNavigate();
   
   return (
     <header className="bg-black text-white">
@@ -23,28 +24,46 @@ const Header = ({ movieConfig }) => {
             </div>
           </div>
           <nav className="hidden md:flex space-x-6">
-            <a href="/" className="transition-colors" style={{ color: 'white' }} 
-               onMouseEnter={(e) => e.target.style.color = accentColor}
-               onMouseLeave={(e) => e.target.style.color = 'white'}>
+            <button 
+              onClick={() => navigate('/')}
+              className="transition-colors" 
+              style={{ color: 'white' }} 
+              onMouseEnter={(e) => e.target.style.color = accentColor}
+              onMouseLeave={(e) => e.target.style.color = 'white'}
+            >
               Home
-            </a>
-            <a href="#" className="transition-colors" style={{ color: 'white' }}
-               onMouseEnter={(e) => e.target.style.color = accentColor}
-               onMouseLeave={(e) => e.target.style.color = 'white'}>
+            </button>
+            <button 
+              onClick={() => navigate('/videos')}
+              className="transition-colors" 
+              style={{ color: 'white' }}
+              onMouseEnter={(e) => e.target.style.color = accentColor}
+              onMouseLeave={(e) => e.target.style.color = 'white'}
+            >
               Videos
-            </a>
-            <a href="#" className="transition-colors" style={{ color: 'white' }}
-               onMouseEnter={(e) => e.target.style.color = accentColor}
-               onMouseLeave={(e) => e.target.style.color = 'white'}>
+            </button>
+            <button 
+              onClick={() => {
+                document.querySelector('.showtimes-section')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="transition-colors" 
+              style={{ color: 'white' }}
+              onMouseEnter={(e) => e.target.style.color = accentColor}
+              onMouseLeave={(e) => e.target.style.color = 'white'}
+            >
               Get Tickets
-            </a>
+            </button>
             {/* Setup wizard for film teams - only show for authenticated admins */}
             {isAuthenticated() && isAdmin() && (
-              <a href="/setup" className="transition-colors" style={{ color: 'white' }}
-                 onMouseEnter={(e) => e.target.style.color = accentColor}
-                 onMouseLeave={(e) => e.target.style.color = 'white'}>
+              <button 
+                onClick={() => navigate('/setup')}
+                className="transition-colors" 
+                style={{ color: 'white' }}
+                onMouseEnter={(e) => e.target.style.color = accentColor}
+                onMouseLeave={(e) => e.target.style.color = 'white'}
+              >
                 Setup Film
-              </a>
+              </button>
             )}
           </nav>
         </div>
@@ -59,9 +78,12 @@ const Header = ({ movieConfig }) => {
           </button>
           {/* Hidden admin access for development */}
           {isAuthenticated() && isAdmin() && (
-            <a href="/admin" className="opacity-30 hover:opacity-100 transition-opacity text-xs">
+            <button 
+              onClick={() => navigate('/admin')}
+              className="opacity-30 hover:opacity-100 transition-opacity text-xs"
+            >
               Admin
-            </a>
+            </button>
           )}
         </div>
       </div>
