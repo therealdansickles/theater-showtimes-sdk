@@ -78,3 +78,5 @@ tzdata==2025.2
 urllib3==2.4.0
 uvicorn==0.25.0
 wrapt==1.17.2
+stripe==8.0.0
+web3==6.15.1
